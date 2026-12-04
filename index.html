@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChapterSmith</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <h1>ChapterSmith</h1>
+    <p class="tagline">Turn your transcript into YouTube-ready chapters, description &amp; thumbnail.</p>
+  </header>
+
+  <main>
+
+    <!-- Panel 1: Transcript -->
+    <section class="panel" id="panel-transcript">
+      <h2>1 · Transcript</h2>
+
+      <div class="input-row">
+        <label class="btn" for="file-input">Load file (.srt / .txt)</label>
+        <input type="file" id="file-input" accept=".srt,.txt" />
+        <button id="btn-sample">Load sample transcript</button>
+      </div>
+
+      <textarea id="transcript-textarea" rows="10"
+        placeholder="Paste your transcript here (SRT or plain text)…"></textarea>
+
+      <div class="plain-text-row">
+        <label for="duration-input">Video length (mm:ss, for plain-text mode):</label>
+        <input type="text" id="duration-input" placeholder="e.g. 10:30" maxlength="7" />
+      </div>
+
+      <div id="transcript-status" class="status" aria-live="polite"></div>
+
+      <button id="btn-generate" class="btn-primary">Generate chapters</button>
+    </section>
+
+    <!-- Panel 2: Chapters -->
+    <section class="panel" id="panel-chapters">
+      <h2>2 · Chapters</h2>
+
+      <div id="video-title-row">
+        <span class="label-text">Video title ideas:</span>
+        <div id="video-title-chips" class="chips"></div>
+      </div>
+
+      <div id="chapters-list"></div>
+    </section>
+
+    <!-- Panel 3: Description -->
+    <section class="panel" id="panel-description">
+      <h2>3 · YouTube description</h2>
+
+      <div class="desc-header">
+        <label for="desc-intro">Intro line:</label>
+        <input type="text" id="desc-intro" placeholder="Daily vlog — chapters below." />
+      </div>
+      <div class="desc-header">
+        <label for="desc-footer">Footer line (optional):</label>
+        <input type="text" id="desc-footer" placeholder="Filmed on Tokunoshima, Japan." />
+      </div>
+
+      <p class="desc-caption" id="desc-caption">Generate chapters to build the description.</p>
+
+      <textarea id="desc-textarea" rows="12" readonly
+        placeholder="Description will appear here…"></textarea>
+
+      <div class="btn-row">
+        <button id="btn-copy">Copy</button>
+        <button id="btn-download-txt">Download .txt</button>
+      </div>
+    </section>
+
+    <!-- Panel 4: Thumbnail Studio -->
+    <section class="panel" id="panel-thumbnail">
+      <h2>4 · Thumbnail studio</h2>
+
+      <div class="thumb-controls">
+        <div class="ctrl-row">
+          <label class="btn" for="thumb-img-input">Upload image</label>
+          <input type="file" id="thumb-img-input" accept="image/*" />
+          <input type="text" id="thumb-text" placeholder="Overlay text…" />
+        </div>
+        <div class="ctrl-row">
+          <label for="thumb-size">Size:</label>
+          <input type="range" id="thumb-size" min="20" max="120" value="72" />
+          <span id="thumb-size-label">72</span>px
+
+          <label for="thumb-color">Color:</label>
+          <select id="thumb-color">
+            <option value="white" selected>White</option>
+            <option value="yellow">Yellow</option>
+            <option value="black">Black</option>
+          </select>
+
+          <label for="thumb-pos">Position:</label>
+          <select id="thumb-pos">
+            <option value="top">Top</option>
+            <option value="center" selected>Center</option>
+            <option value="bottom">Bottom</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas id="thumb-canvas" width="1280" height="720"></canvas>
+      </div>
+
+      <div class="btn-row">
+        <button id="btn-download-png">Download PNG</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>ChapterSmith &mdash; built with <a href="https://kiro.dev" target="_blank" rel="noopener">Kiro</a> &middot; MIT License</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
